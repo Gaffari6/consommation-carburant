@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taxes sur un Plein d'Essence : Accise + TVA Décomposées (France 2026)</title>
+<meta name="description" content="Combien de taxes dans un plein ? Décomposition chiffrée du prix du carburant : TICPE (accise), TVA, part raffinerie-distribution. Outil gratuit.">
+<link rel="canonical" href="https://gaffari6.github.io/consommation-carburant/taxes-plein.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>⛽</span> Consommation-Carburant.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="plein-ou-pas-plein.html">Plein ou pas plein</a>
+      <a href="taxes-plein.html">Taxes sur l'essence</a>
+      <a href="essence-vs-electrique.html">Essence vs électrique</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Taxes sur un plein</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Chiffré</span>
+    <h1>Taxes sur <em>un Plein</em></h1>
+    <p class="lead">Sur 1,78 € le litre d'essence, l'État prélève environ 1,05 €. Entrez le volume de votre réservoir et le prix payé : on décompose chaque centime, accise (TICPE) et TVA comprises.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre plein</h2>
+
+        <div class="field">
+          <label for="fuel">Type de carburant</label>
+          <select id="fuel">
+            <option value="e10" selected>SP95-E10 (essence)</option>
+            <option value="sp95">SP95 sans plomb</option>
+            <option value="sp98">SP98</option>
+            <option value="diesel">Diesel (gazole)</option>
+            <option value="gpl">GPL</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="price">Prix payé — en €/L TTC</label>
+          <input type="number" id="price" min="0.5" max="5" step="0.001" placeholder="Ex : 1.789" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="litres">Volume du plein — en litres</label>
+          <input type="number" id="litres" min="1" max="200" step="0.5" placeholder="Ex : 50" inputmode="decimal">
+          <p class="hint">Réservoir moyen : 45 à 55 L (citadine 40 L, SUV 60 L).</p>
+        </div>
+
+        <button class="btn" id="calc" type="button">Décomposer le prix →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">La décomposition s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="taxPct">—</div>
+            <div class="cup" id="taxTotal">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Accises fixes (TICPE) par litre — France 2026</h3>
+        <table>
+          <thead><tr><th>Carburant</th><th>Accise /L</th><th>TVA</th></tr></thead>
+          <tbody>
+            <tr><td>SP95-E10 / SP95 / SP98</td><td>0,6625 €</td><td>20 %</td></tr>
+            <tr><td>Diesel</td><td>0,5481 €</td><td>20 %</td></tr>
+            <tr><td>GPL</td><td>0,1538 €</td><td>20 %</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-top:8px">À ces accises s'ajoutent la redevance pollution et les prélèvements sociaux intégrés au tarif.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Combien de taxes dans un litre d'essence ?</h2>
+      <p>Le prix affiché à la pompe est la somme de <strong>trois blocs</strong> : la part <strong>industrie et distribution</strong> (achat du brut, raffinage, transport, marge de la station), l'<strong>accise</strong> (Taxe Intérieure de Consommation sur les Produits Énergétiques, une taxe fixe par litre qui ne dépend pas du prix) et la <strong>TVA de 20 %</strong>, calculée sur le total.</p>
+      <p>Le mécanisme de la TVA est ce qui surprend : elle s'applique <em>après</em> l'accise, donc l'État prélève aussi 20 % sur sa propre taxe. Sur un litre de SP95-E10 à 1,789 € :</p>
+      <ul>
+        <li><strong>Accise : 0,6625 €</strong> — soit 37,0 % du prix.</li>
+        <li><strong>TVA : 0,2982 €</strong> — 16,7 % du prix (20 % du prix HT de 1,4908 €).</li>
+        <li><strong>Industrie / distribution : 0,8283 €</strong> — 46,3 % (brut, raffinage, transport, marge station).</li>
+        <li><strong>Total taxes : 0,9607 € = 53,7 % du litre</strong>, soit <strong>48 € pour un plein de 50 litres</strong>.</li>
+      </ul>
+      <p>Pour le diesel, l'accise plus faible (0,5481 €) fait descendre la part fiscale d'environ 4 points. Pour le GPL, l'accise est trois fois moindre : la part fiscale tombe vers 30 %. Le carburant le plus taxé reste donc l'essence, suivi du diesel — malgré les débats récents sur l'écart entre les deux.</p>
+
+      <div class="notice">
+        🧾 <strong>À retenir</strong> : environ <strong>55 à 60 % du prix d'un plein part en taxes</strong> (accise + TVA). Une variation de 10 cts/L à la pompe n'est presque jamais une variation de taxe : elle vient du brut ou de la marge de la station.
+      </div>
+
+      <h3>Pourquoi l'accise est-elle fixe ?</h3>
+      <p>Parce qu'elle est votée en euros par litre, pas en pourcentage : quand le brut monte, les taxes ne bougent pas et leur part <em>relative</em> diminue. C'est pour cela que la part fiscale affichée varie de 52 % à 60 % selon les périodes — utilisez le calculateur ci-dessus avec <strong>votre</strong> prix de plein pour la valeur exacte du jour.</p>
+      <p>Ce budget fiscal finance surtout la route (entretien du réseau, dépollution, aides à la mobilité). Pour ce que vous coûte réellement votre kilomètre, revenez au <a href="index.html">calculateur de consommation</a>, et pour arbitrer entre les carburants, le comparateur <a href="essence-vs-electrique.html">essence vs électrique</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Consommation-Carburant.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de consommation</a>
+      <a href="plein-ou-pas-plein.html">Plein ou pas plein</a>
+      <a href="taxes-plein.html">Taxes sur un plein</a>
+      <a href="essence-vs-electrique.html">Essence vs électrique</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Consommation-Carburant.fr — Tous droits réservés · Prix indicatifs France 2026.</div>
+</footer>
+
+<script>
+(function(){
+  // Accises 2026 (TICPE, €/L HT) — valeurs indicatives
+  var ACCISE = {e10:0.6625, sp95:0.6625, sp98:0.6625, diesel:0.5481, gpl:0.1538};
+  var NAMES = {e10:"SP95-E10", sp95:"SP95 sans plomb", sp98:"SP98", diesel:"Diesel", gpl:"GPL"};
+  var DEFAULT = {e10:1.789, sp95:1.859, sp98:1.959, diesel:1.879, gpl:0.949};
+
+  function fr(n, d){ if(d===undefined) d=2; return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toLocaleString("fr-FR",{maximumFractionDigits:d}); }
+
+  document.getElementById("fuel").addEventListener("change", function(){
+    document.getElementById("price").value = "";
+    document.getElementById("price").placeholder = "Ex : " + fr(DEFAULT[this.value], 3);
+  });
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var fuel = document.getElementById("fuel").value;
+    var price = parseFloat(document.getElementById("price").value);
+    var litres = parseFloat(document.getElementById("litres").value);
+    if(isNaN(price)) price = DEFAULT[fuel];
+    if(isNaN(litres)) litres = 50;
+
+    var accise = ACCISE[fuel];
+    var ht = price / 1.2;              // prix HT = TTC / 1,20
+    var tva = price - ht;
+    var marge = ht - accise;           // brut + raffinage + distribution
+    if(marge < 0) marge = 0;
+    var taxesL = accise + tva;
+    var pct = taxesL / price * 100;
+
+    var totalTaxes = taxesL * litres;
+    var totalAccise = accise * litres;
+    var totalTva = tva * litres;
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("taxPct").textContent = fr(pct, 1) + " % de taxes";
+    document.getElementById("taxTotal").textContent = fr(totalTaxes, 0) + " € pour " + fr(litres, 0) + " L";
+    document.getElementById("sub").textContent =
+      "Sur chaque litre de " + NAMES[fuel] + " à " + fr(price, 3) + " € : " +
+      fr(accise, 3) + " € d'accise + " + fr(tva, 3) + " € de TVA = " + fr(taxesL, 3) + " € de taxes (" + fr(pct, 1) + " %).";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Accise (TICPE)<b>' + fr(totalAccise, 0) + ' € · ' + fr(accise/price*100,1) + '%</b></div>' +
+      '<div class="eq">TVA 20 %<b>' + fr(totalTva, 0) + ' € · ' + fr(tva/price*100,1) + '%</b></div>' +
+      '<div class="eq">Industrie / marge<b>' + fr(marge*litres, 0) + ' € · ' + fr(marge/price*100,1) + '%</b></div>' +
+      '<div class="eq">Total plein<b>' + fr(price*litres, 0) + ' €</b></div>';
+  });
+})();
+</script>
+
+</body>
+</html>

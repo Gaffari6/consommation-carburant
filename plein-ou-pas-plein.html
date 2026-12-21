@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plein ou Pas Plein : le Meilleur Arrêt selon le Prix et la Distance</title>
+<meta name="description" content="Simulateur « plein ou pas plein » : faut-il faire le plein maintenant ou rouler jusqu'à une station moins chère ? Calcul du surcoût de détour et de l'économie réelle.">
+<link rel="canonical" href="https://gaffari6.github.io/consommation-carburant/plein-ou-pas-plein.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>⛽</span> Consommation-Carburant.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="plein-ou-pas-plein.html">Plein ou pas plein</a>
+      <a href="taxes-plein.html">Taxes sur l'essence</a>
+      <a href="essence-vs-electrique.html">Essence vs électrique</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Plein ou pas plein</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Immédiat</span>
+    <h1>Simulateur <em>Plein ou Pas Plein</em></h1>
+    <p class="lead">Station du coin plus chère, station autoroutière moins chère au prochain échangeur… : on chiffre l'économie réelle de votre détour, carburant transporté compris.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre situation</h2>
+
+        <div class="field">
+          <label for="p1">Prix ici — en €/L</label>
+          <input type="number" id="p1" min="0.5" max="5" step="0.001" placeholder="Ex : 1.849" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="p2">Prix de la station visée — en €/L</label>
+          <input type="number" id="p2" min="0.5" max="5" step="0.001" placeholder="Ex : 1.699" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="conso">Consommation de la voiture — en L/100 km</label>
+          <input type="number" id="conso" min="0.5" max="50" step="0.1" placeholder="Ex : 7" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="need">Carburant nécessaire pour la suite du trajet — en litres</label>
+          <input type="number" id="need" min="1" max="200" step="0.5" placeholder="Ex : 35" inputmode="decimal">
+          <p class="hint">Distance restante × consommation ÷ 100 (marge comprise).</p>
+        </div>
+        <div class="field">
+          <label for="detour">Kilomètres de détour supplémentaire — en km</label>
+          <input type="number" id="detour" min="0" max="200" step="0.5" placeholder="Ex : 6 (0 si sur votre route)" inputmode="decimal">
+        </div>
+
+        <button class="btn" id="calc" type="button">Qui est le plus malin ? →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">Le verdict s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="verdict">—</div>
+            <div class="cup" id="gain">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Les règles simples</h3>
+        <table>
+          <thead><tr><th>Situation</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><td>Écart &lt; 3 cts/L</td><td>Remplir ici</td></tr>
+            <tr><td>Détour &gt; 10 km</td><td>Souvent sans intérêt</td></tr>
+            <tr><td>Écart &gt; 10 cts/L</td><td>Le détour paie souvent</td></tr>
+            <tr><td>Station autoroute</td><td>+20 à 30 cts/L · éviter</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Faut-il faire le plein avant de partir ?</h2>
+      <p>La question revient à comparer deux chiffres : <strong>ce que vous économisez en choisissant la bonne station</strong> et <strong>ce que vous coûte le détour pour l'atteindre</strong>. L'économie, c'est l'écart de prix multiplié par les litres que vous allez acheter. Le coût du détour, c'est les kilomètres en plus multipliés par votre consommation et par le prix de la station visée.</p>
+      <p>Exemple concret : 35 litres à prendre, station A à 1,849 €/L, station B à 1,699 €/L à 6 km de détour, voiture à 7 L/100. Économie : 35 × 0,150 = <strong>5,25 €</strong>. Coût du détour : 6 × 0,07 × 1,699 = <strong>0,71 €</strong>. Verdict : le détour rapporte nettement, à condition qu'il ne rallonge pas votre temps de trajet de façon déraisonnable.</p>
+
+      <h3>Les pièges classiques</h3>
+      <ul>
+        <li><strong>Le prix « plein » vs « carte »</strong> : les écarts entre paiement CB et carte de fidélité atteignent 6 à 8 cts/L — souvent plus que l'écart entre deux stations.</li>
+        <li><strong>Les stations d'autoroute</strong> : comptez 20 à 30 cts de plus par litre ; même un gros écart de détour ne rattrape presque jamais un plein complet autoroutier.</li>
+        <li><strong>Le réservoir qui travaille</strong> : transporter 40 kg de carburant en plus consomme environ 0,1 à 0,2 L/100 km de plus — l'effet est réel mais faible sur un détour court.</li>
+        <li><strong>Le temps</strong> : un détour de 15 minutes « gratuit » en carburant ne l'est pas en temps. À 25 €/h de temps de valeur, 15 min coûtent plus que l'économie d'un plein.</li>
+      </ul>
+
+      <div class="notice">
+        💡 <strong>Bonne pratique</strong> : faites toujours le plein avant l'autoroute ou dans une zone rurale où les stations sont rares — l'économie de quelques cents ne justifie jamais de rouler avec le voyant allumé, ni de s'éloigner de sa route de plus de 10 km.
+      </div>
+      <p>Pour calculer combien votre plein coûte vraiment en taxes, voir l'outil <a href="taxes-plein.html">Taxes sur un plein</a>. Et pour mesurer votre consommation réelle avant de comparer les stations, utilisez le <a href="index.html">calculateur principal</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Consommation-Carburant.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de consommation</a>
+      <a href="plein-ou-pas-plein.html">Plein ou pas plein</a>
+      <a href="taxes-plein.html">Taxes sur un plein</a>
+      <a href="essence-vs-electrique.html">Essence vs électrique</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Consommation-Carburant.fr — Tous droits réservés · Prix indicatifs France 2026.</div>
+</footer>
+
+<script>
+(function(){
+  function fr(n, d){ if(d===undefined) d=2; return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toLocaleString("fr-FR",{maximumFractionDigits:d}); }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var p1 = parseFloat(document.getElementById("p1").value);
+    var p2 = parseFloat(document.getElementById("p2").value);
+    var conso = parseFloat(document.getElementById("conso").value);
+    var need = parseFloat(document.getElementById("need").value);
+    var detour = parseFloat(document.getElementById("detour").value) || 0;
+
+    if(isNaN(p1) || isNaN(p2) || isNaN(conso) || isNaN(need)){
+      alert("Merci de remplir les prix, la consommation et les litres nécessaires.");
+      return;
+    }
+
+    var saving = need * (p1 - p2);            // éco si on prend la station 2
+    var detourCost = detour * conso / 100 * p2;
+    var net = saving - detourCost;
+    var detourL = detour * conso / 100;
+
+    var verdict, color;
+    if(p2 >= p1){
+      verdict = "Restez ici";
+      color = "#c62828";
+    } else if(net > 1){
+      verdict = "✅ Roulez jusqu'à la station";
+      color = "var(--success)";
+    } else if(net > -1){
+      verdict = "⚖️ Quasi équivalent";
+      color = "#e65100";
+    } else {
+      verdict = "✅ Faites le plein ici";
+      color = "var(--success)";
+    }
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("verdict").textContent = verdict;
+    document.getElementById("verdict").style.color = color;
+    document.getElementById("gain").textContent =
+      (net >= 0 ? "+" : "−") + fr(Math.abs(net)) + " € avec la station visée";
+    document.getElementById("sub").textContent =
+      "Économie brute : " + fr(saving) + " € (écart de " + fr((p1 - p2) * 100, 1) + " cts/L × " + fr(need, 1) + " L) — détour : " +
+      fr(detourCost) + " € (" + fr(detourL, 1) + " L de carburant consommés pour " + fr(detour, 1) + " km).";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Économie brute<b>' + fr(saving) + ' €</b></div>' +
+      '<div class="eq">Coût du détour<b>' + fr(detourCost) + ' €</b></div>' +
+      '<div class="eq">Bilan net<b>' + (net>=0?"+":"−") + fr(Math.abs(net)) + ' €</b></div>' +
+      '<div class="eq">Carburant détour<b>' + fr(detourL, 1) + ' L</b></div>';
+
+    var warn = document.getElementById("warn");
+    if(p2 >= p1){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ La station visée est plus chère qu'ici : il n'y a aucun intérêt à faire le détour.";
+    } else if(saving > 0 && saving < 3){
+      warn.style.display = "block";
+      warn.textContent = "💡 Économie faible (" + fr(saving) + " €) : si le détour dépasse 2-3 km ou prend plus de 5 minutes, restez ici.";
+    } else {
+      warn.style.display = "none";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

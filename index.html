@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcul de Consommation Voiture L/100 km : Coût du Trajet et de l'Année</title>
+<meta name="description" content="Calculateur de consommation de carburant : litres/100 km, coût du trajet, coût annuel, équivalents km/L et MPG. Prix du carburant France 2026 intégrés. Gratuit.">
+<link rel="canonical" href="https://gaffari6.github.io/consommation-carburant/">
+<meta property="og:title" content="Calculateur de Consommation & Coût Carburant Gratuit">
+<meta property="og:description" content="L/100 km, coût trajet, coût annuel, km/L et MPG — avec les prix du carburant en France 2026.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur de Consommation Carburant",
+  "url":"https://gaffari6.github.io/consommation-carburant/",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>⛽</span> Consommation-Carburant.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="plein-ou-pas-plein.html">Plein ou pas plein</a>
+      <a href="taxes-plein.html">Taxes sur l'essence</a>
+      <a href="essence-vs-electrique.html">Essence vs électrique</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calcul de <em>Consommation de Carburant</em></h1>
+    <p class="lead">Litres et distance, consommation et prix, ou budget annuel : choisissez votre mode de calcul. Le résultat affiche L/100 km, km/L, MPG, coût au kilomètre — et la comparaison avec une autre voiture.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Vos données</h2>
+
+        <div class="field">
+          <label for="mode">Mode de calcul</label>
+          <select id="mode">
+            <option value="conso">a. Litres + distance → consommation (L/100 km)</option>
+            <option value="trajet">b. Consommation + distance + prix → coût du trajet</option>
+            <option value="annuel">c. Kilométrage annuel → coût sur l'année</option>
+          </select>
+        </div>
+
+        <div class="field" id="fLitres">
+          <label for="litres">Carburant consommé — en litres</label>
+          <input type="number" id="litres" min="0.1" max="500" step="0.1" placeholder="Ex : 42" inputmode="decimal">
+          <p class="hint">Plein complet : la différence entre deux compteur de litres.</p>
+        </div>
+
+        <div class="field" id="fConso">
+          <label for="conso">Consommation — en L/100 km</label>
+          <input type="number" id="conso" min="0.5" max="50" step="0.1" placeholder="Ex : 7.2" inputmode="decimal">
+          <p class="hint">Valeur de votre tableau de bord ou du calcul précédent.</p>
+        </div>
+
+        <div class="field" id="fDist">
+          <label for="dist">Distance parcourue — en km</label>
+          <input type="number" id="dist" min="1" max="100000" step="1" placeholder="Ex : 600" inputmode="decimal">
+        </div>
+
+        <div class="field" id="fYear">
+          <label for="year">Kilométrage annuel — en km/an</label>
+          <input type="number" id="year" min="100" max="100000" step="100" placeholder="Ex : 12000" inputmode="decimal">
+          <p class="hint">Moyenne française : environ 12 000 km par an.</p>
+        </div>
+
+        <div class="field" id="fPrice">
+          <label for="price">Prix du carburant — en €/L</label>
+          <input type="number" id="price" min="0.3" max="5" step="0.01" placeholder="Ex : 1.78" inputmode="decimal">
+          <p class="hint">Défaut France 2026 : SP95-E10 ≈ 1,78 € · diesel ≈ 1,88 €.</p>
+        </div>
+
+        <div class="field">
+          <label for="conso2">Comparaison avec une autre voiture (optionnel) — en L/100 km</label>
+          <input type="number" id="conso2" min="0.5" max="50" step="0.1" placeholder="Ex : 5.5 (laisser vide)" inputmode="decimal">
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre résultat s'affichera ici 👇</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="main">—</div>
+            <div class="cup" id="sub1">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="cmp" style="display:none"></div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Prix du carburant en France — 2026</h3>
+        <table>
+          <thead><tr><th>Carburant</th><th>Prix moyen</th><th>Fourchette</th></tr></thead>
+          <tbody>
+            <tr><td>SP95-E10</td><td>1,78 €/L</td><td>1,70 – 1,85 €</td></tr>
+            <tr><td>SP95 sans plomb</td><td>1,86 €/L</td><td>1,78 – 1,95 €</td></tr>
+            <tr><td>SP98</td><td>1,96 €/L</td><td>1,88 – 2,05 €</td></tr>
+            <tr><td>Diesel</td><td>1,88 €/L</td><td>1,80 – 1,95 €</td></tr>
+            <tr><td>GPL</td><td>0,95 €/L</td><td>0,88 – 1,05 €</td></tr>
+            <tr><td>Électricité (domicile)</td><td>0,25 €/kWh</td><td>0,20 – 0,30 €</td></tr>
+            <tr><td>Électricité (borne publique)</td><td>0,45 €/kWh</td><td>0,35 – 0,60 €</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-top:8px">Moyennes observées début 2026, hors Île-de-France et hors grandes autoroutes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="plein-ou-pas-plein.html">
+        <div class="ico">🚗</div>
+        <h3>Plein ou pas plein ?</h3>
+        <p>Le meilleur arrêt selon le prix à la pompe et la distance restante.</p>
+      </a>
+      <a class="tool-card" href="taxes-plein.html">
+        <div class="ico">🧾</div>
+        <h3>Taxes sur un plein</h3>
+        <p>Décomposition chiffrée : accise + TVA = 55-60 % du prix payé.</p>
+      </a>
+      <a class="tool-card" href="essence-vs-electrique.html">
+        <div class="ico">🔋</div>
+        <h3>Essence vs électrique</h3>
+        <p>Coût aux 100 km des deux motorisations selon vos prix réels.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment calculer la consommation d'une voiture en L/100 km ?</h2>
+      <p>Le calcul tient en une phrase : <strong>litres consommés ÷ distance parcourue × 100</strong>. Vous faites le plein, vous notez les litres affichés à la pompe et le kilométrage du tableau de bord, vous roulez, puis vous refaites le plein à la même station : la différence de litres divisée par les kilomètres du trajet, multipliée par 100, donne votre consommation réelle. Exemple : 42 litres pour 600 km → 42 ÷ 600 × 100 = <strong>7,0 L/100 km</strong>.</p>
+      <p>Ce calculateur gère les <strong>trois usages les plus courants</strong> : (a) retrouver la consommation à partir des litres et de la distance, (b) chiffrer le coût d'un trajet précis en croisant consommation, distance et prix du litre, (c) estimer le <strong>coût annuel</strong> du carburant à partir de votre kilométrage. Chaque résultat affiche aussi les <strong>équivalents utiles</strong> : km par litre, MPG (le standard anglo-saxon : miles per gallon), coût au kilomètre, et la comparaison chiffrée avec une seconde voiture.</p>
+
+      <h3>Les vrais chiffres de consommation en France</h3>
+      <ul>
+        <li><strong>Citadine essence</strong> : 5 à 7 L/100 km (5,5 en cycle mixte annoncé, 7 en ville).</li>
+        <li><strong>Berline / SUV essence</strong> : 7 à 10 L/100 km, jusqu'à 11-12 en urbain.</li>
+        <li><strong>Diesel</strong> : 15 à 25 % de moins que l'essence sur autoroute, mais le bonus-malus et les ZFE limitent son intérêt.</li>
+        <li><strong>Hybride</strong> : 4 à 6 L/100 km en ville, sans grand avantage sur autoroute.</li>
+        <li><strong>Électrique</strong> : 15 à 20 kWh/100 km, soit 0,25 € aux 100 km chez soi.</li>
+      </ul>
+      <p>Attention à la différence entre <strong>consommation annoncée</strong> (cycle WLTP, optimiste de 15 à 30 %) et <strong>consommation réelle</strong> : la mesure au plein, comme ci-dessus, est la seule fiable. Le mode d'usage pèse énormément : 7 L/100 en ville contre 5,5 en mixte pour la même voiture.</p>
+
+      <div class="notice">
+        💡 <strong>Le coût au kilomètre est la métrique qui compte vraiment</strong> : consommation × prix ÷ 100. À 1,78 €/L, une voiture à 7 L/100 km coûte <strong>12,5 cts le kilomètre</strong> — soit 1 500 € par an pour 12 000 km. Comparez toujours en cts/km, pas en L/100 km seuls.
+      </div>
+
+      <h3>Et les taxes là-dedans ?</h3>
+      <p>Sur les ~1,78 € d'un litre de SP95-E10, l'État prélève environ <strong>1,05 € de taxes</strong> (accise fixe + TVA sur le total) : c'est environ <strong>59 % du prix</strong>. La décomposition exacte, chiffrée litre par litre, est dans l'outil <a href="taxes-plein.html">Taxes sur un plein</a>. Si vous cherchez le bon moment pour faire le plein, le <a href="plein-ou-pas-plein.html">simulateur plein ou pas plein</a> compare le surcoût du carburant transporté vs le risque de détour, et si vous hésitez entre essence et électrique, le <a href="essence-vs-electrique.html">comparateur</a> chiffre les 100 km des deux mondes.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Comment calculer la consommation réelle de ma voiture ?</summary>
+      <p>Faites le plein, notez les litres et le kilométrage, roulez au moins 300 km, puis refaites le plein. Divisez les litres par les km, multipliez par 100 : c'est votre L/100 km réel. C'est plus fiable que l'indicateur du tableau de bord, souvent optimiste de 5 à 10 %.</p>
+    </details>
+    <details>
+      <summary>Quelle est la différence entre L/100 km et km/L ?</summary>
+      <p>Deux conventions inverses : le L/100 km mesure les litres pour 100 km (France, Europe), le km/L mesure les kilomètres parcourus avec un litre (Asie). Conversion : km/L = 100 ÷ L/100 km. Une voiture à 8 L/100 km consomme donc 12,5 km/L.</p>
+    </details>
+    <details>
+      <summary>Comment convertir en MPG ?</summary>
+      <p>MPG = miles per gallon (1 gallon = 3,785 L, 1 mile = 1,609 km). Conversion rapide : MPG ≈ km/L × 2,352, ou MPG ≈ 235,2 ÷ L/100 km. Une voiture à 7 L/100 km affiche donc environ 33,6 MPG.</p>
+    </details>
+    <details>
+      <summary>Pourquoi ma voiture consomme-t-elle plus en ville ?</summary>
+      <p>À cause des arrêts-départs : le moteur consomme à l'arrêt (hors coupure) et doit relancer le véhicule à chaque feu. Une citadine passe de 5,5 L/100 en mixte à 7-8 L/100 en ville ; les hybrides et les Start&Stop compensent justement cette pénalité.</p>
+    </details>
+    <details>
+      <summary>Combien coûte vraiment 100 km ?</summary>
+      <p>Formule : consommation × prix du litre ÷ 100. À 7,5 L/100 et 1,78 €/L : 7,5 × 1,78 ÷ 100 = <strong>13,35 € les 100 km</strong>, soit 13,35 cts/km. Pour une année à 12 000 km, comptez environ 1 600 € de carburant.</p>
+    </details>
+    <details>
+      <summary>Quel est le budget carburant moyen en France ?</summary>
+      <p>Autour de <strong>100 à 150 € par mois</strong> pour un véhicule thermique roulant 12 000 km/an (soit 1 200 à 1 800 € par an). Un véhicule électrique chez soi revient au tiers environ, surtout avec un abonnement heures creuses.</p>
+    </details>
+    <details>
+      <summary>Le tableau de bord est-il fiable ?</summary>
+      <p>Il est plutôt <strong>optimiste</strong> : écart de 5 à 10 % en faveur du véhicule. Utilisez-le comme ordre de grandeur, mais validez avec un calcul au plein — le mode (a) de ce calculateur est fait pour ça.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Consommation-Carburant.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de consommation</a>
+      <a href="plein-ou-pas-plein.html">Plein ou pas plein</a>
+      <a href="taxes-plein.html">Taxes sur un plein</a>
+      <a href="essence-vs-electrique.html">Essence vs électrique</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Consommation-Carburant.fr — Tous droits réservés · Prix indicatifs France 2026.</div>
+</footer>
+
+<script>
+(function(){
+  function fr(n, d){
+    if(d === undefined) d = 2;
+    return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("fr-FR", {maximumFractionDigits: d});
+  }
+
+  var modeSel = document.getElementById("mode");
+  function updateFields(){
+    var m = modeSel.value;
+    document.getElementById("fLitres").style.display = (m === "conso") ? "block" : "none";
+    document.getElementById("fConso").style.display = (m === "conso") ? "none" : "block";
+    document.getElementById("fDist").style.display   = (m === "annuel") ? "none" : "block";
+    document.getElementById("fYear").style.display   = (m === "annuel") ? "block" : "none";
+    document.getElementById("fPrice").style.display  = (m === "conso") ? "block" : "block";
+  }
+  modeSel.addEventListener("change", updateFields);
+  updateFields();
+
+  function val(id){ return parseFloat(document.getElementById(id).value); }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var m = modeSel.value;
+    var price = val("price");
+    var conso2 = val("conso2");
+    var main, sub1, sub, eqs = [];
+    var cmp = document.getElementById("cmp");
+
+    if(m === "conso"){
+      var L = val("litres"), km = val("dist");
+      if(isNaN(L) || isNaN(km) || km <= 0){ alert("Saisissez les litres consommés et la distance parcourue."); return; }
+      var l100 = L / km * 100;
+      main = fr(l100) + " L/100 km";
+      sub1 = fr(km / L, 1) + " km/L · " + fr(l100 ? 235.2 / l100 : 0, 1) + " MPG";
+      sub = fr(L) + " litres pour " + fr(km, 0) + " km — soit " + fr(l100) + " litres aux 100 km.";
+      eqs.push(['Litres / 100 km', fr(l100) + " L"]);
+      eqs.push(['Km par litre', fr(km / L, 1) + " km/L"]);
+      eqs.push(['MPG', fr(235.2 / l100, 1)]);
+      if(!isNaN(price)){
+        var costTrip = L * price;
+        var perKm = costTrip / km;
+        eqs.push(['Coût du trajet', fr(costTrip) + " €"]);
+        eqs.push(['Coût au km', fr(perKm * 100, 1) + " cts"]);
+        sub += " Au prix de " + fr(price) + " €/L, ce trajet coûte " + fr(costTrip) + " €.";
+      }
+      if(!isNaN(conso2)){
+        var cost2 = km / 100 * conso2 * (isNaN(price) ? 1.78 : price);
+        var cost1 = km / 100 * l100 * (isNaN(price) ? 1.78 : price);
+        cmp.style.display = "block";
+        cmp.innerHTML = "🔄 Avec l'autre voiture (" + fr(conso2) + " L/100) sur les mêmes " + fr(km, 0) +
+          " km : <strong>" + fr(cost2) + " €</strong> — soit " + fr(Math.abs(cost2 - cost1)) + " € " +
+          (cost2 > cost1 ? "de plus" : "de moins") + " que votre véhicule.";
+      } else { cmp.style.display = "none"; }
+
+    } else if(m === "trajet"){
+      var c = val("conso"), d = val("dist");
+      if(isNaN(c) || isNaN(d) || d <= 0){ alert("Saisissez la consommation (L/100 km) et la distance."); return; }
+      if(isNaN(price)) price = 1.78;
+      var cost = d / 100 * c * price;
+      main = fr(cost) + " €";
+      sub1 = "Coût du trajet · " + fr(c) + " L/100 km sur " + fr(d, 0) + " km";
+      sub = "Vous consommez " + fr(d / 100 * c, 1) + " L pour ce trajet, soit " + fr(cost) + " € à " + fr(price) + " €/L.";
+      eqs.push(['Carburant utilisé', fr(d / 100 * c, 1) + " L"]);
+      eqs.push(['Coût au km', fr(cost / d * 100, 1) + " cts']);
+      eqs.push(['Km par litre', fr(100 / c, 1) + " km/L"]);
+      eqs.push(['MPG', fr(235.2 / c, 1)]);
+      if(!isNaN(conso2)){
+        var cost2b = d / 100 * conso2 * price;
+        cmp.style.display = "block";
+        cmp.innerHTML = "🔄 L'autre voiture (" + fr(conso2) + " L/100) consommerait <strong>" + fr(cost2b) +
+          " €</strong> pour ce trajet — écart de " + fr(Math.abs(cost2b - cost)) + " €.";
+      } else { cmp.style.display = "none"; }
+
+    } else { // annuel
+      var y = val("year"), cy = val("conso");
+      if(isNaN(y) || isNaN(cy) || y <= 0){ alert("Saisissez le kilométrage annuel et la consommation."); return; }
+      if(isNaN(price)) price = 1.78;
+      var yearly = y / 100 * cy * price;
+      main = fr(yearly, 0) + " €";
+      sub1 = "par an de carburant · " + fr(y, 0) + " km à " + fr(cy) + " L/100";
+      sub = "Soit " + fr(yearly / 12, 0) + " € par mois et " + fr(yearly / y * 100, 1) + " cts au kilomètre (prix " + fr(price) + " €/L).";
+      eqs.push(['Coût mensuel', fr(yearly / 12, 0) + " €"]);
+      eqs.push(['Coût / 100 km', fr(y / 100 * cy * price / (y / 100), 2) + " €"]);
+      eqs.push(['Litres / an', fr(y / 100 * cy, 0) + " L"]);
+      eqs.push(['Coût au km', fr(yearly / y * 100, 1) + " cts"]);
+      if(!isNaN(conso2)){
+        var yearly2 = y / 100 * conso2 * price;
+        cmp.style.display = "block";
+        cmp.innerHTML = "🔄 L'autre voiture (" + fr(conso2) + " L/100) coûterait <strong>" + fr(yearly2, 0) +
+          " € par an</strong> — soit " + fr(Math.abs(yearly2 - yearly), 0) + " € " +
+          (yearly2 > yearly ? "de plus" : "de moins") + " chaque année.";
+      } else { cmp.style.display = "none"; }
+    }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("main").textContent = main;
+    document.getElementById("sub1").textContent = sub1;
+    document.getElementById("resultSub").textContent = sub;
+    document.getElementById("eqs").innerHTML = eqs.map(function(e){
+      return '<div class="eq">' + e[0] + "<b>" + e[1] + "</b></div>";
+    }).join("");
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    ["litres","conso","dist","year","price","conso2"].forEach(function(id){ document.getElementById(id).value = ""; });
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("cmp").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>

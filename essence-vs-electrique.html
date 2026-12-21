@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essence vs Électrique : Coût aux 100 km Comparé (France 2026)</title>
+<meta name="description" content="Comparez le coût aux 100 km d'une voiture essence et d'une voiture électrique : consommation, prix du litre et du kWh, économie annuelle chiffrée. Gratuit.">
+<link rel="canonical" href="https://gaffari6.github.io/consommation-carburant/essence-vs-electrique.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>⛽</span> Consommation-Carburant.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="plein-ou-pas-plein.html">Plein ou pas plein</a>
+      <a href="taxes-plein.html">Taxes sur l'essence</a>
+      <a href="essence-vs-electrique.html">Essence vs électrique</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Essence vs électrique</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Immédiat</span>
+    <h1>Essence <em>vs</em> Électrique</h1>
+    <p class="lead">Le même trajet, deux motorisations : comparez le coût aux 100 km selon votre prix à la pompe et votre prix du kWh (chez vous ou en borne publique).</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Vos prix réels</h2>
+
+        <div class="field">
+          <label for="l100">Consommation thermique — en L/100 km</label>
+          <input type="number" id="l100" min="0.5" max="50" step="0.1" placeholder="Ex : 7.5" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="pess">Prix de l'essence — en €/L</label>
+          <input type="number" id="pess" min="0.5" max="5" step="0.01" placeholder="Ex : 1.78" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="kwh100">Consommation électrique — en kWh/100 km</label>
+          <input type="number" id="kwh100" min="5" max="50" step="0.1" placeholder="Ex : 17" inputmode="decimal">
+          <p class="hint">Moyenne des citadines et SUV électriques : 15 à 20 kWh/100 km.</p>
+        </div>
+        <div class="field">
+          <label for="pkwh">Prix du kWh — en €/kWh</label>
+          <input type="number" id="pkwh" min="0.05" max="2" step="0.001" placeholder="Ex : 0.25" inputmode="decimal">
+          <p class="hint">Domicile ≈ 0,25 € · borne publique ≈ 0,45 €.</p>
+        </div>
+        <div class="field">
+          <label for="km">Kilométrage — en km</label>
+          <input type="number" id="km" min="100" max="100000" step="100" placeholder="Ex : 12000" inputmode="decimal">
+          <p class="hint">Laissez vide pour comparer aux 100 km.</p>
+        </div>
+
+        <button class="btn" id="calc" type="button">Comparer →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">La comparaison s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="main">—</div>
+            <div class="cup" id="sub1">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Ordres de grandeur 2026</h3>
+        <table>
+          <thead><tr><th>Poste</th><th>Thermique</th><th>Électrique</th></tr></thead>
+          <tbody>
+            <tr><td>Consommation</td><td>7,5 L/100</td><td>17 kWh/100</td></tr>
+            <tr><td>Prix maison</td><td>1,78 €/L</td><td>0,25 €/kWh</td></tr>
+            <tr><td>Coût / 100 km</td><td>13,4 €</td><td>4,3 €</td></tr>
+            <tr><td>Coût / an (12 000 km)</td><td>1 602 €</td><td>510 €</td></tr>
+            <tr><td>En borne publique</td><td>—</td><td>7,7 €/100</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Combien coûtent 100 km en essence et en électrique ?</h2>
+      <p>Le calcul est le même des deux côtés : <strong>consommation × prix ÷ 100</strong>. Une voiture thermique à 7,5 L/100 km avec du SP95-E10 à 1,78 €/L coûte <strong>13,35 € les 100 km</strong>. Un véhicule électrique consommant 17 kWh/100 km, rechargeant chez soi à 0,25 €/kWh, coûte <strong>4,25 € les 100 km</strong> : l'électrique revient au <strong>tiers du prix</strong> — c'est l'argument le plus solide de la motorisation électrique, avant même de parler d'entretien ou de vignette.</p>
+      <p>Le calcul change complètement si la recharge se fait en <strong>borne publique</strong> : à 0,45 €/kWh, le coût monte à 7,65 € les 100 km — l'électrique reste moins cher, mais l'écart se réduit à 40 %. C'est pourquoi le bon réflexe est de recharger <strong>la nuit à domicile</strong>, sur un abonnement heures creuses.</p>
+
+      <h3>Ce que le comparateur ne montre pas</h3>
+      <ul>
+        <li><strong>L'entretien</strong> : pas de vidange, pas de distribution, freins usés moins vite (freinage régénératif) → 30 à 50 % d'économie d'entretien pour l'électrique.</li>
+        <li><strong>L'achat</strong> : un VE reste 5 000 à 10 000 € plus cher à modèle équivalent — l'écart se referme avec les prix 2026 et les occasions.</li>
+        <li><strong>L'autoroute</strong> : l'électrique perd son avantage au-delà de 130 km/h (consommation qui explose), l'essence reste stable en conso mais chère en péage.</li>
+        <li><strong>Les taxes</strong> : le carburant est taxé à ~55 % (voir <a href="taxes-plein.html">Taxes sur un plein</a>) ; l'électricité domestique est taxée bien moins lourdement — l'avantage est structurel.</li>
+      </ul>
+
+      <div class="notice">
+        💡 <strong>Seuil de rentabilité simplifié</strong> : à 12 000 km/an, l'électrique économise environ <strong>1 100 € par an</strong> en carburant seul. Pour rattraper un surcoût d'achat de 7 000 €, il faut donc ~6 ans — sans compter l'entretien, qui ramène le seuil vers 4-5 ans.
+      </div>
+
+      <p>Pour mesurer votre consommation thermique réelle avant de comparer, faites le calcul au plein avec le <a href="index.html">calculateur principal</a> ; et pour optimiser vos arrêts à la pompe, le simulateur <a href="plein-ou-pas-plein.html">plein ou pas plein</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Consommation-Carburant.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de consommation</a>
+      <a href="plein-ou-pas-plein.html">Plein ou pas plein</a>
+      <a href="taxes-plein.html">Taxes sur un plein</a>
+      <a href="essence-vs-electrique.html">Essence vs électrique</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Consommation-Carburant.fr — Tous droits réservés · Prix indicatifs France 2026.</div>
+</footer>
+
+<script>
+(function(){
+  function fr(n, d){ if(d===undefined) d=2; return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toLocaleString("fr-FR",{maximumFractionDigits:d}); }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var l100 = parseFloat(document.getElementById("l100").value);
+    var pess = parseFloat(document.getElementById("pess").value);
+    var kwh = parseFloat(document.getElementById("kwh100").value);
+    var pkwh = parseFloat(document.getElementById("pkwh").value);
+    var km = parseFloat(document.getElementById("km").value);
+
+    if(isNaN(l100) || isNaN(kwh)){ alert("Saisissez les deux consommations (L/100 km et kWh/100 km)."); return; }
+    if(isNaN(pess)) pess = 1.78;
+    if(isNaN(pkwh)) pkwh = 0.25;
+
+    var cost100e = l100 * pess;      // essence €/100
+    var cost100v = kwh * pkwh;       // élec €/100
+    var diff100 = cost100e - cost100v;
+    var ratio = cost100v > 0 ? cost100e / cost100v : 0;
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("main").textContent = fr(cost100v) + " € vs " + fr(cost100e) + " €";
+    document.getElementById("sub1").textContent =
+      "Électrique " + fr(cost100v) + " € / Essence " + fr(cost100e) + " € pour 100 km";
+    document.getElementById("sub").textContent =
+      "L'électrique coûte " + (diff100 >= 0 ? fr(diff100) + " € de moins" : fr(-diff100) + " € de plus") +
+      " aux 100 km, soit environ " + (ratio > 0 ? fr(100 / ratio, 0) + " % du coût essence" : "—") + ".";
+
+    var eqs = [
+      ['Essence : 100 km', fr(cost100e) + " €"],
+      ['Électrique : 100 km', fr(cost100v) + " €"],
+      ['Économie / 100 km', (diff100 >= 0 ? fr(diff100) : "−" + fr(-diff100)) + " €"]
+    ];
+    if(!isNaN(km) && km > 0){
+      var ye = km / 100 * cost100e, yv = km / 100 * cost100v;
+      eqs.push(['Économie / an', fr(Math.abs(ye - yv), 0) + " € (" + fr(km, 0) + " km)"]);
+      document.getElementById("sub").textContent += " Sur " + fr(km, 0) + " km : " + fr(ye, 0) + " € contre " + fr(yv, 0) + " € par an.";
+    }
+    document.getElementById("eqs").innerHTML = eqs.map(function(e){
+      return '<div class="eq">' + e[0] + "<b>" + e[1] + "</b></div>";
+    }).join("");
+
+    var warn = document.getElementById("warn");
+    if(pkwh >= 0.40){
+      warn.style.display = "block";
+      warn.textContent = "⚡ Vous êtes sur un tarif de borne publique : rechargez à domicile (≈ 0,25 €/kWh) pour diviser encore par 2 le coût aux 100 km.";
+    } else if(cost100v > cost100e){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Dans cette configuration, l'électrique revient plus cher : vérifiez le prix du kWh et la consommation réelle du véhicule.";
+    } else {
+      warn.style.display = "none";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
